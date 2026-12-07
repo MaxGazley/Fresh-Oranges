@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Fresh Oranges theme — use as bg-orange-500, text-ink-900, font-display, etc. */
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bebas Neue", "Inter", sans-serif;
+
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-400: #ff9a3c;
+  --color-orange-500: #ff7a00;
+  --color-orange-600: #e66a00;
+  --color-leaf-500: #3fa34d;
+  --color-leaf-600: #2f8a3c;
+
+  --color-ink-950: #0e0b09;
+  --color-ink-900: #17120f;
+  --color-ink-800: #221b16;
+  --color-ink-700: #33291f;
+  --color-ink-400: #a8988a;
+  --color-ink-200: #e7ddd3;
+}
+
+@layer base {
+  html {
+    @apply bg-ink-950 text-ink-200 font-sans antialiased;
+  }
+
+  body {
+    @apply min-h-svh;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-wide text-white;
+  }
+}
