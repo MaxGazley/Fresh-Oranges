@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { API_URL, type Movie } from '../api'
+import StarRating from '../components/StarRating'
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([])
@@ -48,41 +49,43 @@ export default function Home() {
         <p className="text-ink-400">No movies found.</p>
       )}
 
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {movies.map((movie) => (
           <li key={movie.id}>
             <Link
               to={`/movies/${movie.id}`}
-              className="block h-full rounded-xl border border-ink-700 bg-ink-800 p-5 transition hover:-translate-y-0.5 hover:border-orange-500"
+              className="flex h-full flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-800 transition hover:-translate-y-0.5 hover:border-orange-500"
             >
-              <h2 className="text-2xl">{movie.title}</h2>
-              <p className="mt-1 text-sm text-ink-400">
-                {new Date(movie.releaseDate).getFullYear()} ·{' '}
-                {movie.genre?.title} · {movie.audienceRating?.title} ·{' '}
-                {movie.runTime} min
-              </p>
-              <p className="mt-3 line-clamp-3 text-sm">{movie.synopsis}</p>
-              {movie.inTheaters && (
-                <span className="mt-4 inline-block rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-ink-950">
-                  In theaters
-                </span>
+              {movie.imageFileName ? (
+                <img
+                  src={movie.imageFileName}
+                  alt={`${movie.title} poster`}
+                  className="aspect-[2/3] w-full object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <div className="flex aspect-[2/3] w-full items-center justify-center bg-ink-900 text-sm text-ink-400">
+                  No poster
+                </div>
               )}
+              <div className="flex flex-1 flex-col p-5">
+                <h2 className="text-2xl">{movie.title}</h2>
+                <StarRating value={movie.averageRating} className="mt-1" />
+                <p className="mt-2 text-sm text-ink-400">
+                  {new Date(movie.releaseDate).getFullYear()} ·{' '}
+                  {movie.genre?.title} · {movie.audienceRating?.title} ·{' '}
+                  {movie.runTime} min
+                </p>
+                {movie.inTheaters && (
+                  <span className="mt-4 self-start rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-ink-950">
+                    In theaters
+                  </span>
+                )}
+              </div>
             </Link>
           </li>
         ))}
       </ul>
-
-      {/* Raw data from the API, for reference while building the UI */}
-      {movies.length > 0 && (
-        <details className="mt-10 rounded-lg border border-ink-700 bg-ink-900 p-4">
-          <summary className="cursor-pointer text-sm font-semibold text-ink-400">
-            Raw API data
-          </summary>
-          <pre className="mt-3 overflow-x-auto text-xs">
-            {JSON.stringify(movies, null, 2)}
-          </pre>
-        </details>
-      )}
     </section>
   )
 }
